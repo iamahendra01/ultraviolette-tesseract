@@ -1838,3 +1838,59 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 /* ===== NAVBAR ALWAYS VISIBLE ===== */
 .header { position: fixed; top: 0; left: 0; right: 0; }
 body { padding-top: 69px; }
+
+
+/* ===== ON-PAGE PRE-BOOKING FORM STYLE ===== */
+.booking-card {
+  background: #ffffff !important;
+  color: #130c26 !important;
+  border-radius: 20px !important;
+  padding: 28px !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15) !important;
+}
+.booking-card h3 { color: #130c26 !important; font-size: 1.3rem; margin-bottom: 4px; }
+.booking-card .form__sub { color: #5f5778 !important; margin-bottom: 18px; }
+.booking-card .field__label { color: #372f4f !important; font-weight: 600; font-size: 0.85rem; }
+.booking-card input, .booking-card select, .booking-card textarea {
+  background: #ffffff !important;
+  border: 1.5px solid #d9d2ea !important;
+  color: #130c26 !important;
+  border-radius: 10px !important;
+}
+.booking-card input:focus, .booking-card select:focus, .booking-card textarea:focus {
+  border-color: #6a3df0 !important;
+  outline: none;
+}
+.field__hint { font-size: 0.72rem; color: #797194; margin-top: 2px; }
+
+.booking-notice {
+  background: #ede8fc;
+  color: #3b2082;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.booking-notice__icon { font-weight: bold; font-size: 1rem; }
+
+.btn-prebook {
+  background: #6a3df0;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: background .2s;
+}
+.btn-prebook:hover { background: #562cd0; }
