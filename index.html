@@ -452,34 +452,75 @@
             src="https://www.google.com/maps?q=IMT+Manesar+Haryana+122051&output=embed"></iframe>
         </div>
 
-        <form class="form" id="enquiryForm" novalidate>
-          <h3>Send an enquiry</h3>
-          <p class="form__sub">Your message opens in WhatsApp, ready to send.</p>
-          <label class="field"><span class="field__label">I want to know about</span>
-            <select name="topic">
-              <option>Booking</option>
-              <option>On-road price</option>
-              <option>Test ride</option>
-              <option>EMI &amp; finance</option>
-              <option>Exchange</option>
-              <option>Service</option>
-            </select>
-          </label>
-          <div class="field-grid field-grid--2">
-            <label class="field"><span class="field__label">Full name *</span><input name="name" autocomplete="name"
-                required maxlength="80"></label>
-            <label class="field"><span class="field__label">Mobile number *</span><input name="mobile" type="tel"
-                inputmode="numeric" autocomplete="tel" required pattern="[0-9+ ]{10,14}" maxlength="14"></label>
-          </div>
-          <label class="field"><span class="field__label">Message (optional)</span><textarea name="message" rows="3"
-              maxlength="600"></textarea></label>
-          <p class="form__model">Selected: <b id="formModel">Tesseract</b></p>
-          <p class="form__error" id="formError" role="alert" hidden>Please enter your name and a valid mobile number.
-          </p>
-          <button class="btn btn--lime btn--block" type="submit"><svg class="ic">
-              <use href="#i-wa" />
-            </svg>Enquire on WhatsApp</button>
-        </form>
+            <form class="form booking-card" id="bookingForm" novalidate>
+      <h3>Pre-book your Tesseract</h3>
+      <p class="form__sub">Fill details below. Your pre-booking will be submitted to WhatsApp.</p>
+
+      <div class="field-grid field-grid--2">
+        <label class="field">
+          <span class="field__label">🛵 Model *</span>
+          <select id="bookModel" required>
+            <option value="3.5 kWh | 161 km | ₹1,45,000">3.5 kWh (161 km - ₹1,45,000)</option>
+            <option value="5.0 kWh | 220 km | ₹1,65,000">5.0 kWh (220 km - ₹1,65,000)</option>
+            <option value="6.0 kWh | 261 km | ₹1,95,000">6.0 kWh (261 km - ₹1,95,000)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">🎨 Colour (optional)</span>
+          <select id="bookColour">
+            <option value="Sonic Pink">Sonic Pink</option>
+            <option value="Solar White">Solar White</option>
+            <option value="Stealth Black">Stealth Black</option>
+            <option value="Desert Sand">Desert Sand</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-grid field-grid--2">
+        <label class="field">
+          <span class="field__label">Full name *</span>
+          <input type="text" id="bookName" placeholder="Enter your full name" required maxlength="80">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Mobile number *</span>
+          <input type="tel" id="bookMobile" placeholder="10-digit mobile number" required pattern="[0-9]{10}" maxlength="10">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Email *</span>
+        <input type="email" id="bookEmail" placeholder="yourname@gmail.com" required>
+        <small class="field__hint">Required for your booking</small>
+      </label>
+
+      <label class="field">
+        <span class="field__label">🏠 Full address *</span>
+        <input type="text" id="bookAddress" placeholder="House no, Street, City, Pincode" required maxlength="200">
+      </label>
+
+      <label class="field">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="field__label">Anything else? (optional)</span>
+          <span id="charCount" style="font-size:12px; color:#888;">0/500</span>
+        </div>
+        <textarea id="bookNotes" rows="2" maxlength="500" placeholder="Any specific requirements..."></textarea>
+      </label>
+
+      <!-- Exact Info Banner from your photo -->
+      <div class="booking-notice">
+        <span class="booking-notice__icon">ⓘ</span>
+        <span>Pre-booking amount: ₹5,000, paid at the showroom. Nothing is charged online.</span>
+      </div>
+
+      <p class="form__error" id="bookingError" role="alert" hidden></p>
+
+      <button class="btn-prebook" type="submit">
+        <span>🔒</span> Request pre-booking
+      </button>
+    </form>
+
       </div>
     </section>
 
