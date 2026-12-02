@@ -365,3 +365,58 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* ===== PRE-BOOKING FORM TO DIRECT WHATSAPP ===== */
+(function () {
+  var form = document.getElementById('bookingForm');
+  var notes = document.getElementById('bookNotes');
+  var count = document.getElementById('charCount');
+  var err = document.getElementById('bookingError');
+
+  if (notes && count) {
+    notes.addEventListener('input', function () {
+      count.textContent = notes.value.length + '/500';
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById('bookName').value.trim();
+      var mobile = document.getElementById('bookMobile').value.trim();
+      var email = document.getElementById('bookEmail').value.trim();
+      var address = document.getElementById('bookAddress').value.trim();
+      var model = document.getElementById('bookModel').value;
+      var colour = document.getElementById('bookColour').value;
+      var noteVal = notes ? notes.value.trim() : '';
+
+      if (!name || !mobile || mobile.length < 10 || !email || !address) {
+        if (err) {
+          err.hidden = false;
+          err.textContent = 'Please fill all required fields (*) with a valid 10-digit number.';
+        }
+        return;
+      }
+      if (err) err.hidden = true;
+
+      var lines = [
+        '⚡ *NEW PRE-BOOKING REQUEST*',
+        'Ultraviolette Tesseract (IMT Manesar)',
+        '',
+        '🛵 *Model:* ' + model,
+        '🎨 *Colour:* ' + colour,
+        '👤 *Name:* ' + name,
+        '📞 *Mobile:* ' + mobile,
+        '✉️ *Email:* ' + email,
+        '🏠 *Address:* ' + address,
+        noteVal ? ('📝 *Notes:* ' + noteVal) : '',
+        '',
+        'Pre-booking amount: ₹5,000 (payable at showroom)'
+      ].filter(Boolean).join('\n');
+
+      // Direct WhatsApp without blank tab
+      window.location.href = 'https://wa.me/917988778417?text=' + encodeURIComponent(lines);
+    });
+  }
+})();
