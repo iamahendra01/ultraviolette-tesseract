@@ -1835,3 +1835,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .features .ic, .contact__list .ic, .contact__list a:hover, .warranty-badge small { color: var(--accent); }
 .warranty-badge { background: rgba(124, 77, 255, .08); border-color: rgba(124, 77, 255, .35); }
 .stat, .card, .table-wrap, .features li, .steps li, .form { box-shadow: 0 10px 30px -18px rgba(40, 20, 90, .35); }
+/* ===== NAVBAR ALWAYS VISIBLE ===== */
+.header { position: fixed; top: 0; left: 0; right: 0; }
+body { padding-top: 69px; }
